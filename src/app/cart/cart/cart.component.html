@@ -1,0 +1,54 @@
+<div class="page">
+      <div class="container">
+        <h1>🛒 Your Cart</h1>
+ 
+        <div class="loading" *ngIf="loading()">Loading cart...</div>
+ 
+        <div class="empty-cart" *ngIf="!loading() && cart()?.items?.length === 0">
+          <div class="empty-icon">🛒</div>
+          <h2>Your cart is empty</h2>
+          <p>Add some products to get started</p>
+          <a routerLink="/customer" class="btn-shop">Start Shopping</a>
+        </div>
+ 
+        <div class="cart-layout" *ngIf="!loading() && cart()?.items?.length">
+          <div class="cart-items">
+            <div class="cart-item" *ngFor="let item of cart()!.items">
+              <div class="item-img">
+                <!--            <div class="thumbnails" *ngIf="(product()?.images?.length ?? 0) > 1"></div>
+-->
+                <img *ngIf="item.product.images?.length" [src]="item.product.images?.[0]" />
+                <div class="no-img" *ngIf="!item.product.images?.length">🖼️</div>
+              </div>
+              <div class="item-info">
+                <h3>{{ item.product.prodName }}</h3>
+                <p class="item-seller">by {{ item.product.sellerName }}</p>
+                <p class="item-price">₹{{ item.product.price | number:'1.0-0' }} each</p>
+              </div>
+              <div class="item-qty">
+                <button (click)="updateQty(item.id, item.quantity - 1)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="updateQty(item.id, item.quantity + 1)">+</button>
+              </div>
+              <div class="item-total">₹{{ item.itemTotal | number:'1.0-0' }}</div>
+              <button class="btn-remove" (click)="removeItem(item.id)">🗑️</button>
+            </div>
+          </div>
+ 
+          <div class="cart-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row" *ngFor="let item of cart()!.items">
+              <span>{{ item.product.prodName }} × {{ item.quantity }}</span>
+              <span>₹{{ item.itemTotal | number:'1.0-0' }}</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span>₹{{ cart()!.grandTotal | number:'1.0-0' }}</span>
+            </div>
+            <a routerLink="/customer/checkout" class="btn-checkout">Proceed to Checkout →</a>
+            <button class="btn-clear" (click)="clearCart()">Clear Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>

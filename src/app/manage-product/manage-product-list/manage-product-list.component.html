@@ -1,0 +1,89 @@
+  <div class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1>📋 My Products</h1>
+          <a routerLink="/seller/add-product" class="btn-add">+ Add Product</a>
+        </div>
+ 
+        <div class="loading" *ngIf="loading()">Loading products...</div>
+        <div class="empty" *ngIf="!loading() && products().length === 0">
+          <div class="empty-icon">📦</div>
+          <p>You haven't added any products yet.</p>
+          <a routerLink="/seller/add-product" class="btn-add-first">Add Your First Product</a>
+        </div>
+ 
+        <div class="products-table" *ngIf="!loading() && products().length > 0">
+          <div class="table-header">
+            <span>Product</span>
+            <span>Price</span>
+            <span>Stock</span>
+            <span>Actions</span>
+          </div>
+          <div class="table-row" *ngFor="let p of products()">
+            <div class="prod-cell">
+              <div class="prod-img-sm">
+                <img *ngIf="p.images?.length" [src]="p.images?.[0]" />
+                <span *ngIf="!p.images?.length">🖼️</span>
+              </div>
+              <div class="prod-details">
+                <span class="prod-name">{{ p.prodName }}</span>
+
+                  <span class =  "prod-name">{{p.description?.slice(0,60) + ((p.description?.length ??0)>60 ? '...':'')}}</span>
+                <!--<span class="prod-desc">{{ p.description | slice:0:60 }}{{ p.description?.length > 60 ? '...' : '' }}</span>-->
+              </div>
+            </div>
+            <div class="price-cell">₹{{ p.price | number:'1.0-0' }}</div>
+            <div class="stock-cell">
+              <span [class]="p.quantity > 0 ? 'in-stock' : 'no-stock'">
+                {{ p.quantity > 0 ? p.quantity + ' left' : 'Out of stock' }}
+              </span>
+            </div>
+            <div class="action-cell">
+              <button class="btn-edit" (click)="openEdit(p)">✏️</button>
+              <button class="btn-delete" (click)="deleteProduct(p.prodId)">🗑️</button>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Edit Modal -->
+        <div class="modal-overlay" *ngIf="editingProduct()" (click)="closeEdit()">
+          <div class="modal" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+              <h2>Edit Product</h2>
+              <button class="modal-close" (click)="closeEdit()">×</button>
+            </div>
+            <form (ngSubmit)="saveEdit()" class="edit-form">
+              <div class="form-group">
+                <label>Name</label>
+                <input [(ngModel)]="editForm.prodName" name="prodName" />
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea [(ngModel)]="editForm.description" name="description" rows="3"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Price</label>
+                  <input type="number" [(ngModel)]="editForm.price" name="price" />
+                </div>
+                <div class="form-group">
+                  <label>Quantity</label>
+                  <input type="number" [(ngModel)]="editForm.quantity" name="quantity" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Add Images</label>
+                <input type="file" multiple accept="image/*" (change)="onEditFiles($event)" />
+              </div>
+              <div class="error-msg" *ngIf="editError()">{{ editError() }}</div>
+              <div class="modal-actions">
+                <button type="button" class="btn-cancel" (click)="closeEdit()">Cancel</button>
+                <button type="submit" class="btn-save" [disabled]="editSaving()">
+                  {{ editSaving() ? 'Saving...' : 'Save Changes' }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>

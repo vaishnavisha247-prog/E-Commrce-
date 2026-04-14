@@ -1,0 +1,36 @@
+   <div class="page">
+      <div class="container">
+        <h1>👥 Manage Users</h1>
+        <div class="toolbar">
+          <input [(ngModel)]="search" (input)="filterUsers()" placeholder="Search by name or email..." class="search-input" />
+          <div class="filter-tabs">
+            <button *ngFor="let role of roles" [class.active]="activeRole() === role"
+                    (click)="activeRole.set(role); filterUsers()">{{ role }}</button>
+          </div>
+        </div>
+        <div class="loading" *ngIf="loading()">Loading users...</div>
+        <div class="users-table" *ngIf="!loading()">
+          <div class="table-header">
+            <span>User</span>
+            <span>Email</span>
+            <span>Phone</span>
+            <span>Role</span>
+            <span>Actions</span>
+          </div>
+          <div class="table-row" *ngFor="let user of filtered()">
+            <div class="user-cell">
+              <div class="avatar">{{ user.name?.charAt(0)?.toUpperCase() }}</div>
+              <span>{{ user.name }}</span>
+            </div>
+            <span class="email">{{ user.email }}</span>
+            <span class="phone">{{ user.phoneNum || '—' }}</span>
+            <span class="role-badge" [class]="'role-' + user.role?.toLowerCase()">{{ user.role }}</span>
+            <button class="btn-del" (click)="deleteUser(user.userId || user.id)">🗑️ Delete</button>
+          </div>
+          <div class="empty-row" *ngIf="filtered().length === 0">
+            <p>No users found.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+

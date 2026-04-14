@@ -1,0 +1,45 @@
+    <div class="page">
+      <div class="container">
+        <h1>📦 My Orders</h1>
+        <div class="loading" *ngIf="loading()">Loading orders...</div>
+        <div class="empty" *ngIf="!loading() && orders().length === 0">
+          <div class="empty-icon">📦</div>
+          <p>You haven't placed any orders yet.</p>
+        </div>
+        <div class="orders-list" *ngIf="!loading()">
+          <div class="order-card" *ngFor="let order of orders()">
+            <div class="order-header">
+              <div class="order-meta">
+                <span class="order-id">#{{ order.orderId }}</span>
+                <span class="order-status" [class]="'status-' + order.status.toLowerCase()">{{ order.status }}</span>
+              </div>
+              <div class="order-payment">
+                <span class="pay-method">{{ order.paymentMethod }}</span>
+                <span class="pay-status" [class]="'pay-' + order.paymentStatus.toLowerCase()">{{ order.paymentStatus }}</span>
+              </div>
+            </div>
+ 
+            <div class="order-items">
+              <div class="order-item" *ngFor="let item of order.items">
+                <span class="item-name">{{ item.productName }}</span>
+                <span class="item-detail">× {{ item.quantity }} &#64; ₹{{ item.price | number:'1.0-0' }}</span>
+                <span class="item-total">₹{{ item.itemTotal | number:'1.0-0' }}</span>
+              </div>
+            </div>
+ 
+            <div class="order-footer">
+              <div class="addr-line" *ngIf="order.address">
+                📍 {{ order.address.street }}, {{ order.address.city }} - {{ order.address.pincode }}
+              </div>
+              <div class="order-total">Total: <strong>₹{{ order.orderTotal | number:'1.0-0' }}</strong></div>
+            </div>
+ 
+            <button class="btn-cancel"
+                    *ngIf="order.status === 'PLACED' || order.status === 'SHIPPED'"
+                    (click)="cancelOrder(order.orderId)">
+              Cancel Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>

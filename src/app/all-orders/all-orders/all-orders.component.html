@@ -1,0 +1,39 @@
+  <div class="page">
+      <div class="container">
+        <h1>📋 All Orders</h1>
+        <div class="toolbar">
+          <div class="filter-tabs">
+            <button *ngFor="let s of statuses" [class.active]="activeStatus() === s"
+                    (click)="activeStatus.set(s); filterOrders()">{{ s }}</button>
+          </div>
+          <span class="count-badge">{{ filtered().length }} orders</span>
+        </div>
+        <div class="loading" *ngIf="loading()">Loading orders...</div>
+        <div class="orders-list" *ngIf="!loading()">
+          <div class="order-card" *ngFor="let order of filtered()">
+            <div class="order-header">
+              <div class="order-meta">
+                <span class="order-id">#{{ order.orderId }}</span>
+                <span class="status" [class]="'s-' + order.status.toLowerCase()">{{ order.status }}</span>
+              </div>
+              <div class="order-payment">
+                <span class="pay-method">{{ order.paymentMethod }}</span>
+                <span class="pay-status" [class]="'ps-' + order.paymentStatus.toLowerCase()">{{ order.paymentStatus }}</span>
+              </div>
+            </div>
+            <div class="order-items">
+              <div class="order-item" *ngFor="let item of order.items">
+                <span class="item-name">{{ item.productName }}</span>
+                <span class="item-qty">×{{ item.quantity }}</span>
+                <span class="item-price">₹{{ item.itemTotal | number:'1.0-0' }}</span>
+              </div>
+            </div>
+            <div class="order-footer">
+              <span class="addr" *ngIf="order.address">📍 {{ order.address.city }}, {{ order.address.state }}</span>
+              <span class="total">Total: <strong>₹{{ order.orderTotal | number:'1.0-0' }}</strong></span>
+            </div>
+          </div>
+          <div class="empty" *ngIf="filtered().length === 0"><p>No orders found.</p></div>
+        </div>
+      </div>
+    </div>

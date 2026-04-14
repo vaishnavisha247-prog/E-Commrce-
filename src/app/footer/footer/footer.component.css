@@ -1,0 +1,15 @@
+.footer {
+      background: #1a1a2e;
+      border-top: 2px solid #2a2a4e;
+      padding: 20px 24px;
+    }
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { color: #ff6b35; font-weight: 700; font-size: 16px; }
+    .copy { color: #606080; font-size: 13px; }
+    .tagline { color: #8080a0; font-size: 13px; font-style: italic; }

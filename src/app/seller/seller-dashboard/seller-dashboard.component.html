@@ -1,0 +1,168 @@
+<!--<div class="page">
+      <div class="container">
+        <div class="welcome-banner">
+          <div>
+            <h1>Welcome back, {{ auth.user()?.name }}! 👋</h1>
+            <p>Manage your products and track your sales</p>
+          </div>
+          <a routerLink="/seller/add-product" class="btn-add">+ Add Product</a>
+        </div>
+ 
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <div class="stat-value">{{ totalProducts() }}</div>
+              <div class="stat-label">Total Products</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🟢</div>
+            <div class="stat-info">
+              <div class="stat-value">{{ inStockCount() }}</div>
+              <div class="stat-label">In Stock</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔴</div>
+            <div class="stat-info">
+              <div class="stat-value">{{ outOfStockCount() }}</div>
+              <div class="stat-label">Out of Stock</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <div class="stat-value">₹{{ avgPrice() | number:'1.0-0' }}</div>
+              <div class="stat-label">Avg. Price</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="section-header">
+          <h2>Recent Products</h2>
+          <a routerLink="/seller/manage-products" class="link-all">View All →</a>
+        </div>
+        <div class="loading" *ngIf="loading()">Loading...</div>
+        <div class="products-preview" *ngIf="!loading()">
+          <div class="mini-product" *ngFor="let p of recentProducts()">
+            <div class="mini-img">
+              <img *ngIf="p.images?.length" [src]="p.images[0]" />
+              <span *ngIf="!p.images?.length">🖼️</span>
+            </div>
+            <div class="mini-info">
+              <span class="mini-name">{{ p.prodName }}</span>
+              <span class="mini-price">₹{{ p.price | number:'1.0-0' }}</span>
+            </div>
+            <span class="mini-qty" [class.low]="p.quantity < 5">{{ p.quantity }} left</span>
+          </div>
+        </div>
+ 
+        <div class="quick-links">
+          <a routerLink="/seller/add-product" class="quick-link">
+            <span>➕</span><span>Add Product</span>
+          </a>
+          <a routerLink="/seller/manage-products" class="quick-link">
+            <span>📋</span><span>Manage Products</span>
+          </a>
+          <a routerLink="/seller/orders" class="quick-link">
+            <span>🛒</span><span>View Orders</span>
+          </a>
+        </div>
+      </div>
+    </div>-->
+
+<div class="page">
+  <div class="container">
+    <div class="welcome-banner">
+      <div>
+        <h1>Welcome back, {{ auth.user()?.name }}! 👋</h1>
+        <p>Manage your products and track your sales</p>
+      </div>
+      <button class="btn-add" (click)="go('/seller/add-product')">
+        + Add Product
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalProducts() }}</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🟢</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ inStockCount() }}</div>
+          <div class="stat-label">In Stock</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔴</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ outOfStockCount() }}</div>
+          <div class="stat-label">Out of Stock</div>
+        </div>
+      </div>
+      <div class="stat-card" title="Average of all your product prices">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <div class="stat-value">₹{{ avgPrice() | number: "1.0-0" }}</div>
+          <div class="stat-label">Avg. Price</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Recent Products</h2>
+      <button class="link-all" (click)="go('/seller/manage-products')">
+        View All →
+      </button>
+    </div>
+
+    <div class="loading" *ngIf="loading()">Loading...</div>
+    <div class="products-preview" *ngIf="!loading()">
+      <div class="mini-product" *ngFor="let p of recentProducts()">
+        <div class="mini-img">
+          <img
+            *ngIf="p.images?.length"
+            [src]="p.images[0]"
+            [alt]="p.prodName"
+          />
+          <span *ngIf="!p.images?.length">🖼️</span>
+        </div>
+        <div class="mini-info">
+          <span class="mini-name">{{ p.prodName }}</span>
+          <span class="mini-price">₹{{ p.price | number: "1.0-0" }}</span>
+        </div>
+        <span class="mini-qty" [class.low]="p.quantity < 5"
+          >{{ p.quantity }} left</span
+        >
+      </div>
+      <div class="empty-products" *ngIf="recentProducts().length === 0">
+        <p>No products yet. Add your first product!</p>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <button class="quick-link" (click)="go('/seller/add-product')">
+        <span class="ql-icon">➕</span>
+        <span class="ql-label">Add Product</span>
+      </button>
+      <button class="quick-link" (click)="go('/seller/manage-products')">
+        <span class="ql-icon">📋</span>
+        <span class="ql-label">Manage Products</span>
+      </button>
+      <button class="quick-link" (click)="go('/seller/orders')">
+        <span class="ql-icon">🛒</span>
+        <span class="ql-label">View Orders</span>
+      </button>
+      <button class="quick-link" (click)="go('/seller/seller-address')">
+        <span class="ql-icon">🏠</span>
+        <span class="ql-label">Manage Address</span>
+      </button>
+    </div>
+  </div>
+</div>

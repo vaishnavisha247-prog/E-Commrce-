@@ -1,0 +1,77 @@
+<div class="page">
+  <div class="hero">
+    <h1>Discover Amazing Products</h1>
+    <p>Shop from thousands of sellers across India</p>
+    <div class="search-bar">
+      <input
+        [(ngModel)]="keyword"
+        (keyup.enter)="search()"
+        placeholder="Search products..."
+      />
+      <button (click)="search()">🔍 Search</button>
+      <button class="btn-clear" *ngIf="keyword" (click)="clearSearch()">
+        ✕ Clear
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-header">
+      <h2>
+        {{ keyword ? 'Search Results for "' + keyword + '"' : "All Products" }}
+      </h2>
+      <span class="count">{{ products().length }} items</span>
+    </div>
+
+    <div class="loading" *ngIf="loading()">Loading products...</div>
+
+    <div class="empty" *ngIf="!loading() && products().length === 0">
+      <div class="empty-icon">📦</div>
+      <p>No products found</p>
+    </div>
+
+    <div class="product-grid" *ngIf="!loading()">
+      <div class="product-card" *ngFor="let p of products()">
+        <div class="product-img">
+          <img
+            *ngIf="p.images && p.images.length > 0"
+            [src]="p.images[0]"
+            [alt]="p.prodName"
+          />
+          <div class="no-img" *ngIf="!p.images || p.images.length === 0">
+            🖼️
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>{{ p.prodName }}</h3>
+          <!--     <p class="desc">{{ p.description | slice:0:80 }} + {{ p.description?.length > 80 ? '...' : '' }}</p> -->
+          <p class="desc">
+            {{ p.description ? (p.description | slice: 0 : 80) : "" }}
+            {{ p.description && p.description.length > 80 ? "..." : "" }}
+          </p>
+          <div class="product-meta">
+            <span class="price">₹{{ p.price | number: "1.0-0" }}</span>
+            <span class="stock" [class.low]="p.quantity < 10">
+              {{ p.quantity > 0 ? p.quantity + " in stock" : "Out of stock" }}
+            </span>
+          </div>
+          <div class="seller">by {{ p.sellerName }}</div>
+          <div class="product-actions">
+            <a [routerLink]="['/customer/product', p.prodId]" class="btn-view"
+              >View Details</a
+            >
+            <button
+              class="btn-cart"
+              (click)="addToCart(p)"
+              [disabled]="p.quantity === 0"
+            >
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" *ngIf="toast()" [class.show]="toast()">{{ toast() }}</div>
+</div>

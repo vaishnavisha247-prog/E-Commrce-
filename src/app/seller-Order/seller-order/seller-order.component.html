@@ -1,0 +1,37 @@
+<div class="page">
+  <div class="container">
+    <h1>Sold Products</h1>
+    <p class="subtitle">Products sold from your store</p>
+
+    <div class="loading" *ngIf="loading()">Loading sold products...</div>
+
+    <div class="order-bottom" *ngIf="!loading() && report">
+      <span class="payment">Total Quantity Sold: {{ report.totalQuantitySold }}</span>
+      <span class="total">Rs {{ report.totalSalesAmount | number:'1.0-0' }}</span>
+    </div>
+
+    <div class="empty" *ngIf="!loading() && soldProducts.length === 0">
+      <div class="empty-icon">No Data</div>
+      <p>No sold products found for this seller.</p>
+    </div>
+
+    <div class="orders-grid" *ngIf="!loading() && soldProducts.length > 0">
+      <div class="order-card" *ngFor="let product of soldProducts">
+        <div class="order-top">
+          <span class="order-id">#{{ product.prodId }}</span>
+          <span class="status s-delivered">{{ product.sellerName }}</span>
+        </div>
+        <div class="order-items">
+          <div class="order-item">
+            <span>{{ product.prodName }}</span>
+            <span class="qty">Qty {{ product.quantity }}</span>
+            <span class="price">Rs {{ product.price | number:'1.0-0' }}</span>
+          </div>
+          <div class="order-item" *ngIf="product.description">
+            <span>{{ product.description }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

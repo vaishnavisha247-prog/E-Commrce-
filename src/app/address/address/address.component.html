@@ -1,0 +1,270 @@
+<div class="page">
+  <div class="container">
+    <h1>My Addresses</h1>
+
+    <div class="layout">
+      <div class="address-list">
+        <h2>Saved Addresses</h2>
+        <div class="empty" *ngIf="addresses().length === 0">
+          <p>No addresses saved yet.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Select Location on Map</label>
+
+          <div id="map" style="height: 300px; border-radius: 10px"></div>
+
+          <div style="margin-top: 10px; display: flex; gap: 10px">
+            <button type="button" (click)="useCurrentLocation()">
+              📍 Use Current Location
+            </button>
+            <input
+              type="text"
+              placeholder="Search location..."
+              [(ngModel)]="searchQuery"
+              (keyup.enter)="searchLocation()"
+            />
+          </div>
+        </div>
+
+        <div class="address-card" *ngFor="let addr of addresses()">
+          <div class="addr-info">
+            <p class="addr-house" *ngIf="addr.houseNumber">
+              House No: {{ addr.houseNumber }}
+            </p>
+            <p class="addr-street">{{ addr.street }}</p>
+            <p class="addr-area" *ngIf="addr.area">{{ addr.area }}</p>
+            <p class="addr-location">
+              {{ addr.city }}, {{ addr.state }} - {{ addr.pincode }}
+            </p>
+            <p class="addr-landmark" *ngIf="addr.landmark">
+              Landmark: {{ addr.landmark }}
+            </p>
+            <p class="addr-country">{{ addr.country }}</p>
+            <p class="addr-meta">Type: {{ addr.addressType }}</p>
+            <!--<p class="addr-meta" *ngIf="addr.latitude || addr.longitude">
+              Lat: {{ addr.latitude }}, Lng: {{ addr.longitude }}
+            </p>-->
+          </div>
+
+          <div class="addr-actions">
+            <button class="btn-edit" (click)="editAddress(addr)">Edit</button>
+            <button class="btn-delete" (click)="deleteAddress(addr.id)">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="address-form-panel">
+        <h2>{{ editMode() ? "Edit Address" : "Add New Address" }}</h2>
+
+        <form #f="ngForm" (ngSubmit)="save()" class="addr-form">
+          <div class="form-group">
+            <label>House Number</label>
+            <input
+              [(ngModel)]="form.houseNumber"
+              name="houseNumber"
+              placeholder="Flat 12B"
+              required
+              #houseNumber="ngModel"
+            />
+            <div
+              class="error-msg"
+              *ngIf="houseNumber.invalid && houseNumber.touched"
+            >
+              House number is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Street</label>
+            <input
+              [(ngModel)]="form.street"
+              name="street"
+              placeholder="123 Main St"
+              required
+              minlength="5"
+              #street="ngModel"
+            />
+            <div class="error-msg" *ngIf="street.invalid && street.touched">
+              <span *ngIf="street.errors?.['required']"
+                >Street is required</span
+              >
+              <span *ngIf="street.errors?.['minlength']">
+                Street must be at least 5 characters
+              </span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Area</label>
+              <input
+                [(ngModel)]="form.area"
+                name="area"
+                placeholder="Andheri East"
+                required
+                #area="ngModel"
+              />
+              <div class="error-msg" *ngIf="area.invalid && area.touched">
+                Area is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Landmark</label>
+              <input
+                [(ngModel)]="form.landmark"
+                name="landmark"
+                placeholder="Near Metro Station"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input
+                [(ngModel)]="form.city"
+                name="city"
+                placeholder="Mumbai"
+                required
+                #city="ngModel"
+                pattern="^[A-Za-z ]+$"
+              />
+              <div class="error-msg" *ngIf="city.invalid && city.touched">
+                <span *ngIf="city.errors?.['required']">City is required</span>
+                <span *ngIf="city.errors?.['pattern']"
+                  >Only letters allowed</span
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>State</label>
+              <input
+                [(ngModel)]="form.state"
+                name="state"
+                placeholder="Maharashtra"
+                required
+                pattern="^[A-Za-z ]+$"
+                #state="ngModel"
+              />
+              <div class="error-msg" *ngIf="state.invalid && state.touched">
+                <span *ngIf="state.errors?.['required']"
+                  >State is required</span
+                >
+                <span *ngIf="state.errors?.['pattern']"
+                  >Only letters allowed</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pincode</label>
+              <input
+                [(ngModel)]="form.pincode"
+                name="pincode"
+                placeholder="400001"
+                required
+                pattern="^[0-9]{6}$"
+                #pincode="ngModel"
+              />
+              <div class="error-msg" *ngIf="pincode.invalid && pincode.touched">
+                <span *ngIf="pincode.errors?.['required']"
+                  >Pincode is required</span
+                >
+                <span *ngIf="pincode.errors?.['pattern']">Invalid pincode</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Country</label>
+              <input
+                [(ngModel)]="form.country"
+                name="country"
+                placeholder="India"
+                required
+                #country="ngModel"
+                pattern="^[A-Za-z ]+$"
+              />
+              <div class="error-msg" *ngIf="country.invalid && country.touched">
+                <span *ngIf="country.errors?.['required']"
+                  >Country is required</span
+                >
+                <span *ngIf="country.errors?.['pattern']"
+                  >Only letters allowed</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Address Type</label>
+              <select [(ngModel)]="form.addressType" name="addressType">
+                <option value="HOME">HOME</option>
+              </select>
+            </div>
+
+           <!--- <div class="form-group">
+              <label>Latitude</label>
+              <input
+                type="number"
+                [(ngModel)]="form.latitude"
+                name="latitude"
+                placeholder="19.0760"
+                step="0.000001"
+              />
+            </div>-->
+          </div>
+
+          <!--<div class="form-group">
+            <label>Longitude</label>
+            <input
+              type="number"
+              [(ngModel)]="form.longitude"
+              name="longitude"
+              placeholder="72.8777"
+              step="0.000001"
+            />
+          </div>-->
+
+
+          
+
+          <div class="error-msg" *ngIf="error()">{{ error() }}</div>
+          <div class="success-msg" *ngIf="success()">{{ success() }}</div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn-save"
+              [disabled]="saving() || f.invalid"
+            >
+              {{
+                saving()
+                  ? "Saving..."
+                  : editMode()
+                    ? "Update Address"
+                    : "Add Address"
+              }}
+            </button>
+
+            <button
+              type="button"
+              class="btn-cancel"
+              *ngIf="editMode()"
+              (click)="cancelEdit()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

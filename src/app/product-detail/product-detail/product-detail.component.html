@@ -1,0 +1,79 @@
+<div class="page">
+      <div class="container">
+        <a routerLink="/customer" class="back-link">← Back to Products</a>
+ 
+        <div class="loading" *ngIf="loading()">Loading product...</div>
+ 
+        <div class="product-layout" *ngIf="!loading() && product()">
+          <div class="image-section">
+            <div class="main-img">
+              <img *ngIf="activeImg()" [src]="activeImg()" [alt]="product()!.prodName" />
+              <div class="no-img" *ngIf="!activeImg()">🖼️</div>
+            </div>
+            <!--<div class="thumbnails" *ngIf="product()?.images?.length > 1"></div>-->
+            <div class="thumbnails" *ngIf="(product()?.images?.length ?? 0) > 1">
+            
+              <img *ngFor="let img of product()!.images"
+                   [src]="img" (click)="activeImg.set(img)"
+                   [class.active]="activeImg() === img" />
+            </div>
+
+
+          <!--  <div class="image-section">
+  <div class="main-img">
+    <button class="nav left" (click)="prevImg()">‹</button>
+
+    <img *ngIf="activeImg()" 
+         [src]="activeImg()" 
+         [alt]="product()!.prodName" />
+
+    <button class="nav right" (click)="nextImg()">›</button>
+  </div>
+
+
+  <div class="dots" *ngIf="product()?.images?.length">
+    <span *ngFor="let img of product()!.images; let i = index"
+          (click)="setImg(i)"
+          [class.active]="activeImg() === img">
+    </span>
+  </div>
+</div>-->
+          </div>
+ 
+          <div class="info-section">
+            <div class="seller-badge">by {{ product()!.sellerName }}</div>
+            <h1>{{ product()!.prodName }}</h1>
+            <div class="price">₹{{ product()!.price | number:'1.0-0' }}</div>
+ 
+            <div class="stock-row">
+              <span class="stock-label">Availability:</span>
+              <span class="in-stock" *ngIf="product()!.quantity > 0">✅ In Stock ({{ product()!.quantity }} left)</span>
+              <span class="out-stock" *ngIf="product()!.quantity === 0">❌ Out of Stock</span>
+            </div>
+ 
+            <div class="description">
+              <h3>Description</h3>
+              <p>{{ product()!.description }}</p>
+            </div>
+ 
+            <div class="qty-row">
+              <label>Quantity:</label>
+              <div class="qty-control">
+                <button (click)="decQty()">−</button>
+                <span>{{ qty() }}</span>
+                <button (click)="incQty()">+</button>
+              </div>
+            </div>
+ 
+            <div class="actions">
+              <button class="btn-cart" (click)="addToCart()" [disabled]="product()!.quantity === 0">
+                🛒 Add to Cart
+              </button>
+              <a routerLink="/customer/cart" class="btn-view-cart">View Cart</a>
+            </div>
+ 
+            <div class="toast-inline" *ngIf="toast()">{{ toast() }}</div>
+          </div>
+        </div>
+      </div>
+    
