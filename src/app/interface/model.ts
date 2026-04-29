@@ -53,6 +53,7 @@ export interface UserResponse {
 }
  
 export interface ProductResponse {
+isWishlisted: any;
   prodId: number;
   prodName: string;
   description: string;

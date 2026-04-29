@@ -88,5 +88,8 @@ export class ProductsService {
       })
     );
   }
+  getByCategory(category:string): Observable<ProductResponse[]>{
+    return this.http.get<ProductResponse[]>(`${this.BASE}/category/${category}`,{withCredentials:true})
+}
 }
 

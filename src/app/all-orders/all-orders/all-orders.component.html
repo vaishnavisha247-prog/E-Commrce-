@@ -1,7 +1,8 @@
   <div class="page">
       <div class="container">
         <h1>📋 All Orders</h1>
-        <div class="toolbar">
+        <p class="subtitle">Filter and review all platform orders</p>
+        <div class="toolbar card">
           <div class="filter-tabs">
             <button *ngFor="let s of statuses" [class.active]="activeStatus() === s"
                     (click)="activeStatus.set(s); filterOrders()">{{ s }}</button>

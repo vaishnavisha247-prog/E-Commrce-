@@ -1,7 +1,8 @@
    <div class="page">
       <div class="container">
         <h1>👥 Manage Users</h1>
-        <div class="toolbar">
+        <p class="subtitle">Search, filter, and manage platform users</p>
+        <div class="toolbar card">
           <input [(ngModel)]="search" (input)="filterUsers()" placeholder="Search by name or email..." class="search-input" />
           <div class="filter-tabs">
             <button *ngFor="let role of roles" [class.active]="activeRole() === role"

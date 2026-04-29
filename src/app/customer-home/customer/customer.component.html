@@ -1,19 +1,75 @@
 <div class="page">
-  <div class="hero">
-    <h1>Discover Amazing Products</h1>
-    <p>Shop from thousands of sellers across India</p>
-    <div class="search-bar">
-      <input
-        [(ngModel)]="keyword"
-        (keyup.enter)="search()"
-        placeholder="Search products..."
-      />
-      <button (click)="search()">🔍 Search</button>
-      <button class="btn-clear" *ngIf="keyword" (click)="clearSearch()">
-        ✕ Clear
-      </button>
+  <section class="hero-banner">
+    <div class="hero-copy">
+      <span class="hero-tag">Mega Deals Live</span>
+      <h1>Everything You Love, Delivered Faster</h1>
+      <p>
+        Explore top brands, trending fashion, smart gadgets, and daily
+        essentials at great prices.
+      </p>
+
+      <!-- Search moved to navbar -->
     </div>
-  </div>
+
+    <div class="hero-cards">
+      <div class="deal-card">
+        <span>Lightning Deals</span>
+        <strong>Up to 70% Off</strong>
+      </div>
+      <div class="deal-card">
+        <span>Top Sellers</span>
+        <strong>Free Shipping</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="category-slider" aria-label="Popular categories">
+    <div class="category-item" (click)="filterByCategory('electronices')">
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=220&h=220&fit=crop"
+        alt="Electronics"
+      />
+      <span>Electronics</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('fashion')">
+      <img
+        src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=220&h=220&fit=crop"
+        alt="Fashion"
+      />
+      <span>Fashion</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('beauty')">
+      <img
+        src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=220&h=220&fit=crop"
+        alt="Beauty"
+      />
+      <span>Beauty</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('home')">
+      <img src="assets/home.svg" alt="Home" />
+      <span>Home</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('sports')">
+      <img src="assets/sports.jpg" alt="Sports" />
+      <span>Sports</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('groceries')">
+      <img src="assets/Groceries.jpg" alt="Groceries" />
+      <span>Groceries</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('shoes')">
+      <img src="assets/Shoes.jpg" alt="Shoes" />
+      <span>Shoes</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('kurti')">
+      <img src="assets/Kurti.jpg" alt="Kurti" />
+      <span>Kurti</span>
+    </div>
+    <div class="category-item" (click)="filterByCategory('luggage')">
+      <img src="assets/Luggage.jpg" alt="Luggage" />
+      <span>Luggage</span>
+    </div>
+  </section>
 
   <div class="container">
     <div class="section-header">
@@ -32,6 +88,10 @@
 
     <div class="product-grid" *ngIf="!loading()">
       <div class="product-card" *ngFor="let p of products()">
+        <!--<button type="button" class="wishlist-btn" aria-label="Add to wishlist">♡</button-->
+        <button class="wishlist-btn" (click)="toggleWishlist(p)">
+          {{ p.isWishlisted ? "❤️" : "♡" }}
+        </button>
         <div class="product-img">
           <img
             *ngIf="p.images && p.images.length > 0"
@@ -44,7 +104,6 @@
         </div>
         <div class="product-info">
           <h3>{{ p.prodName }}</h3>
-          <!--     <p class="desc">{{ p.description | slice:0:80 }} + {{ p.description?.length > 80 ? '...' : '' }}</p> -->
           <p class="desc">
             {{ p.description ? (p.description | slice: 0 : 80) : "" }}
             {{ p.description && p.description.length > 80 ? "..." : "" }}

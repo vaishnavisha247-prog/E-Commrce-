@@ -1,46 +1,45 @@
 
-    .auth-page {
+.auth-page {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0d0d1a;
-      background-image: radial-gradient(ellipse at 20% 50%, rgba(255,107,53,0.12) 0%, transparent 50%),
-                        radial-gradient(ellipse at 80% 50%, rgba(99,102,241,0.12) 0%, transparent 50%);
+      background: #f3f6fb;
+      background-image: radial-gradient(ellipse at 20% 50%, rgba(40,116,240,0.14) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(255,159,0,0.12) 0%, transparent 50%);
       padding: 24px;
     }
     .auth-card {
-      background: #1a1a2e;
-      border: 1px solid #2a2a4e;
+      background: #ffffff;
+      border: 1px solid #d9e2ef;
       border-radius: 20px;
       padding: 48px 40px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      box-shadow: 0 16px 38px rgba(31, 41, 55, 0.12);
     }
     .auth-header { text-align: center; margin-bottom: 36px; }
     .logo { font-size: 48px; margin-bottom: 12px; }
     .auth-header h1 {
-      font-family: 'Playfair Display', Georgia, serif;
       font-size: 28px;
-      color: #f0f0ff;
+      color: #111827;
       margin: 0 0 8px;
     }
-    .auth-header p { color: #6060a0; font-size: 14px; margin: 0; }
+    .auth-header p { color: #6b7280; font-size: 14px; margin: 0; }
     .auth-form { display: flex; flex-direction: column; gap: 20px; }
     .form-group { display: flex; flex-direction: column; gap: 8px; }
-    .form-group label { color: #a0a0c0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group label { color: #4b5563; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
     .form-group input {
-      background: #0d0d1a;
-      border: 1.5px solid #2a2a4e;
+      background: #ffffff;
+      border: 1.5px solid #d1deef;
       border-radius: 10px;
       padding: 12px 16px;
-      color: #f0f0ff;
+      color: #111827;
       font-size: 15px;
       transition: border-color 0.2s;
       outline: none;
     }
-    .form-group input:focus { border-color: #ff6b35; }
+    .form-group input:focus { border-color: #2874f0; box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.12); }
     .error-msg {
       background: rgba(239,68,68,0.12);
       border: 1px solid rgba(239,68,68,0.3);
@@ -50,7 +49,7 @@
       font-size: 13px;
     }
     .btn-primary {
-      background: #ff6b35;
+      background: #2874f0;
       color: #fff;
       border: none;
       border-radius: 10px;
@@ -61,25 +60,18 @@
       transition: all 0.2s;
       margin-top: 4px;
     }
-    .btn-primary:hover:not(:disabled) { background: #e55a26; transform: translateY(-1px); }
+    .btn-primary:hover:not(:disabled) { background: #1f5fc5; transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .auth-footer {
       text-align: center;
       margin-top: 28px;
-      color: #6060a0;
+      color: #6b7280;
       font-size: 14px;
     }
-    .auth-footer a { color: #ff6b35; text-decoration: none; font-weight: 600; }
+    .auth-footer a { color: #2874f0; text-decoration: none; font-weight: 600; }
     .auth-footer a:hover { text-decoration: underline; }
 
     /* Error Message */
-.error-msg {
-  margin-top: 6px;
-  font-size: 13px;
-  color: #ff4d4f;
-  font-weight: 500;
-}
-
 /* Input error state */
 input.ng-invalid.ng-touched {
   border: 2px solid #ff4d4f !important;
@@ -98,8 +90,8 @@ input {
 
 /* Focus effect */
 input:focus {
-  border-color: #ff6b35;
-  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.25);
+  border-color: #2874f0;
+  box-shadow: 0 0 0 2px rgba(40, 116, 240, 0.2);
 }
 
 /* Button disabled */
@@ -109,11 +101,6 @@ button:disabled {
 }
 
 /* Button hover (optional improvement) */
-.btn-primary:hover:not(:disabled) {
-  background: #e55a26;
-}
-
-
 /* Password wrapper */
 .password-wrapper {
   position: relative;
@@ -133,10 +120,10 @@ button:disabled {
   transform: translateY(-50%);
   cursor: pointer;
   font-size: 16px;
-  color: #a0a0c0;
+  color: #6b7280;
   transition: color 0.2s;
 }
 
 .toggle-icon:hover {
-  color: #ff6b35;
+  color: #2874f0;
 }

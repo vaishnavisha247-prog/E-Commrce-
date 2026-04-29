@@ -1,7 +1,8 @@
     <div class="page">
       <div class="container">
         <h1>🏪 Manage Sellers</h1>
-        <div class="toolbar">
+        <p class="subtitle">Search, review, and remove seller accounts</p>
+        <div class="toolbar card">
           <input [(ngModel)]="search" (input)="filterSellers()" placeholder="Search sellers..." class="search-input" />
           <span class="count-badge">{{ filtered().length }} sellers</span>
         </div>
@@ -11,7 +12,7 @@
             <div class="seller-avatar">{{ seller.name?.charAt(0)?.toUpperCase() }}</div>
             <div class="seller-info">
               <h3>{{ seller.name }}</h3>
-              <p class="seller-email">{{ seller.email }}</p>an
+              <p class="seller-email">{{ seller.email }}</p>
               <p class="seller-phone">📞 {{ seller.phoneNum || 'No phone' }}</p>
             </div>
             <div class="seller-actions">

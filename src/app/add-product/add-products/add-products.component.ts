@@ -14,12 +14,13 @@ export class AddProductsComponent  {
   router = inject(Router);
   private productService = inject(ProductsService);
  
-  form = { prodName: '', description: '', price: 0, quantity: 0 };
+  form = { prodName: '', description: '', price: 0, quantity: 0 ,category: ''};
   files: File[] = [];
   previews = signal<string[]>([]);
   saving = signal(false);
   error = signal('');
   success = signal('');
+  categories = ['electronices','fashion','beauty','home','sports','groceries' ,'shoes','kurti','luggage']
  
   onFiles(event: Event) {
     const input = event.target as HTMLInputElement;

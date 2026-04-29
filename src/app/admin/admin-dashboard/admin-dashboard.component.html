@@ -1,68 +1,69 @@
 <div class="page">
-      <div class="container">
-        <div class="admin-header">
-          <div>
-            <h1>🛡️ Admin Dashboard</h1>
-            <p>Full system overview & management</p>
-          </div>
+  <div class="container">
+    <section class="header-card">
+      <div class="header-copy">
+        <span class="header-tag">Admin</span>
+        <h1>🛡️ Admin Dashboard</h1>
+        <p>Full system overview &amp; management</p>
+      </div>
+    </section>
+
+    <div class="stats-grid">
+      <div class="stat-card accent-blue">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalUsers() }}</div>
+          <div class="stat-label">Total Users</div>
         </div>
- 
-        <div class="stats-grid">
-          <div class="stat-card blue">
-            <div class="stat-icon">👥</div>
-            <div class="stat-info">
-              <div class="stat-value">{{ totalUsers() }}</div>
-              <div class="stat-label">Total Users</div>
-            </div>
-          </div>
-          <div class="stat-card green">
-            <div class="stat-icon">🏪</div>
-            <div class="stat-info">
-              <div class="stat-value">{{ totalSellers() }}</div>
-              <div class="stat-label">Sellers</div>
-            </div>
-          </div>
-          <div class="stat-card orange">
-            <div class="stat-icon">📦</div>
-            <div class="stat-info">
-              <div class="stat-value">{{ totalProducts() }}</div>
-              <div class="stat-label">Products</div>
-            </div>
-          </div>
-          <div class="stat-card purple">
-            <div class="stat-icon">🛒</div>
-            <div class="stat-info">
-              <div class="stat-value">{{ totalOrders() }}</div>
-              <div class="stat-label">Orders</div>
-            </div>
-          </div>
+      </div>
+      <div class="stat-card accent-green">
+        <div class="stat-icon">🏪</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalSellers() }}</div>
+          <div class="stat-label">Sellers</div>
         </div>
- 
-        <div class="management-grid">
-          <a routerLink="/admin/users" class="mgmt-card">
-            <div class="mgmt-icon">👥</div>
-            <div class="mgmt-info">
-              <h3>Manage Users</h3>
-              <p>View, search and delete customer accounts</p>
-            </div>
-            <span class="arrow">→</span>
-          </a>
-          <a routerLink="/admin/sellers" class="mgmt-card">
-            <div class="mgmt-icon">🏪</div>
-            <div class="mgmt-info">
-              <h3>Manage Sellers</h3>
-              <p>Monitor seller accounts and their products</p>
-            </div>
-            <span class="arrow">→</span>
-          </a>
-          <a routerLink="/admin/orders" class="mgmt-card">
-            <div class="mgmt-icon">📋</div>
-            <div class="mgmt-info">
-              <h3>All Orders</h3>
-              <p>View and manage all platform orders</p>
-            </div>
-            <span class="arrow">→</span>
-          </a>
+      </div>
+      <div class="stat-card accent-orange">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalProducts() }}</div>
+          <div class="stat-label">Products</div>
+        </div>
+      </div>
+      <div class="stat-card accent-purple">
+        <div class="stat-icon">🛒</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalOrders() }}</div>
+          <div class="stat-label">Orders</div>
         </div>
       </div>
     </div>
+
+    <div class="management-grid" aria-label="Admin management">
+      <a routerLink="/admin/users" class="mgmt-card">
+        <div class="mgmt-icon">👥</div>
+        <div class="mgmt-info">
+          <h3>Manage Users</h3>
+          <p>View, search and delete customer accounts</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a routerLink="/admin/sellers" class="mgmt-card">
+        <div class="mgmt-icon">🏪</div>
+        <div class="mgmt-info">
+          <h3>Manage Sellers</h3>
+          <p>Monitor seller accounts and their products</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a routerLink="/admin/orders" class="mgmt-card">
+        <div class="mgmt-icon">📋</div>
+        <div class="mgmt-info">
+          <h3>All Orders</h3>
+          <p>View and manage all platform orders</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</div>

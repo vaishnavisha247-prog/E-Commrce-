@@ -1,62 +1,78 @@
 <nav class="navbar">
+  <div class="top-strip">
+    <span>Fast delivery across India</span>
+    <span class="strip-dot">•</span>
+    <span>Secure payments</span>
+    <span class="strip-dot">•</span>
+    <span>24x7 support</span>
+  </div>
+
   <div class="nav-container">
     <a class="nav-brand" [routerLink]="dashboardLink()">
       <span class="brand-icon">🛍️</span>
-      <span class="brand-text">ShopWave</span>
+      <div class="brand-copy">
+        <span class="brand-text">ShopWave</span>
+        <small>Smart shopping destination</small>
+      </div>
     </a>
 
-    <div class="nav-links">
-      
-      <span *ngIf="isChecking()">Loading ...</span>
-
-      <ng-container *ngIf="!isChecking()">
-      <!-- Customer Links -->
-      <ng-container *ngIf="isCustomer()">
-        <a routerLink="/customer" routerLinkActive="active"
-           [routerLinkActiveOptions]="{ exact: true }">Home</a>
-        <a routerLink="/customer/cart" routerLinkActive="active">Cart</a>
-        <a routerLink="/customer/orders" routerLinkActive="active">Orders</a>
-        <a routerLink="/customer/address" routerLinkActive="active">Addresses</a>
-      </ng-container>
-
-      <!-- Seller Links -->
-      <ng-container *ngIf="isSeller()">
-        <a routerLink="/seller" routerLinkActive="active"
-           [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
-        <a routerLink="/seller/add-product" routerLinkActive="active">Add Product</a>
-        <a routerLink="/seller/manage-products" routerLinkActive="active">My Products</a>
-        <a routerLink="/seller/orders" routerLinkActive="active">Orders</a>
-        <a routerLink="/seller/seller-address" routerLinkActive="active">Addresses</a>
-
-      </ng-container>
-
-      <!-- Admin Links -->
-      <ng-container *ngIf="isAdmin()">
-        <a routerLink="/admin" routerLinkActive="active"
-           [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
-        <a routerLink="/admin/users" routerLinkActive="active">Users</a>
-        <a routerLink="/admin/sellers" routerLinkActive="active">Sellers</a>
-        <a routerLink="/admin/orders" routerLinkActive="active">All Orders</a>
-      </ng-container>
-      </ng-container>
-    </div>
+    <form class="global-search" (ngSubmit)="onSearch()">
+      <input
+        type="text"
+        name="q"
+        [(ngModel)]="keyword"
+        placeholder="Search products, brands and more"
+      />
+      <button type="submit">Search</button>
+    </form> 
 
     <div class="nav-actions">
-     <span class="user-info" *ngIf="isLoggedIn()">
+      <a class="icon-chip" routerLink="/customer/cart" title="Cart">🛒</a>
+      <a class="icon-chip" routerLink="/customer/orders" title="Orders">📦</a>
+      <a class="icon-chip" routerLink="/customer/address" title="Address">📍</a>
+      <a class="icon-chip" routerLink="/customer/wishlist" title="Wishlist">❤️</a>
+
+      <span class="user-info" *ngIf="isLoggedIn()">
         <span class="role-badge" [class]="'role-' + auth.user()?.role?.toLowerCase()">
           {{ auth.user()?.role }}
         </span>
         <span class="user-name">{{ auth.user()?.name }}</span>
       </span>
 
-      <button *ngIf="isLoggedIn()" class="btn-logout" (click)="logout()">
-        Logout
-      </button>
+      <button *ngIf="isLoggedIn()" class="btn-logout" (click)="logout()">Logout</button>
 
       <div *ngIf="!isLoggedIn()" class="auth-buttons">
         <button class="btn-auth" (click)="goToLogin()">Login</button>
-        <button class="btn-auth" (click)="goToRegister()">Register</button>
+        <button class="btn-auth btn-auth-register" (click)="goToRegister()">Register</button>
       </div>
     </div>
+  </div>
+
+  <div class="menu-links">
+    <span *ngIf="isChecking()" class="loading-link">Loading ...</span>
+
+    <ng-container *ngIf="!isChecking()">
+      <ng-container *ngIf="isCustomer()">
+        <a routerLink="/customer" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a routerLink="/customer/cart" routerLinkActive="active">Cart</a>
+        <a routerLink="/customer/orders" routerLinkActive="active">Orders</a>
+        <a routerLink="/customer/address" routerLinkActive="active">Addresses</a>
+      </ng-container>
+
+      <ng-container *ngIf="isSeller()">
+        <a routerLink="/seller" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        <a routerLink="/seller/add-product" routerLinkActive="active">Add Product</a>
+        <a routerLink="/seller/manage-products" routerLinkActive="active">My Products</a>
+        <a routerLink="/seller/orders" routerLinkActive="active">Orders</a>
+        <a routerLink="/seller/seller-address" routerLinkActive="active">Addresses</a>
+      </ng-container>
+
+      <ng-container *ngIf="isAdmin()">
+        <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        <a routerLink="/admin/users" routerLinkActive="active">Users</a>
+        <a routerLink="/admin/sellers" routerLinkActive="active">Sellers</a>
+        <a routerLink="/admin/orders" routerLinkActive="active">All Orders</a>
+      </ng-container>
+    </ng-container>
   </div>
 </nav>

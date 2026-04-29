@@ -1,5 +1,5 @@
 .page {
-  background: #0d0d1a;
+  background: #f3f6fb;
   min-height: 100vh;
   padding: 40px 0;
 }
@@ -11,7 +11,7 @@
 }
 
 h1 {
-  color: #f0f0ff;
+  color: #111827;
   font-size: 28px;
   font-weight: 800;
   margin: 0 0 32px;
@@ -25,20 +25,20 @@ h1 {
 }
 
 h2 {
-  color: #c0c0e0;
+  color: #111827;
   font-size: 17px;
   font-weight: 700;
   margin: 0 0 18px;
 }
 
 .empty p {
-  color: #6060a0;
+  color: #6b7280;
   font-size: 14px;
 }
 
 .address-card {
-  background: #1a1a2e;
-  border: 1px solid #2a2a4e;
+  background: #ffffff;
+  border: 1px solid #d9e2ef;
   border-radius: 14px;
   padding: 18px;
   margin-bottom: 14px;
@@ -50,31 +50,31 @@ h2 {
 }
 
 .address-card:hover {
-  border-color: #3a3a5e;
+  border-color: #bfd0ea;
 }
 
 .addr-house {
-  color: #a0a0c0;
+  color: #4b5563;
   font-size: 12px;
   margin: 0 0 2px;
   font-weight: 600;
 }
 
 .addr-street {
-  color: #f0f0ff;
+  color: #111827;
   font-size: 14px;
   font-weight: 600;
   margin: 0 0 4px;
 }
 
 .addr-area {
-  color: #c8c8e8;
+  color: #374151;
   font-size: 13px;
   margin: 0 0 3px;
 }
 
 .addr-location {
-  color: #a0a0c0;
+  color: #4b5563;
   font-size: 13px;
   margin: 0 0 3px;
 }
@@ -86,13 +86,13 @@ h2 {
 }
 
 .addr-country {
-  color: #6060a0;
+  color: #6b7280;
   font-size: 12px;
   margin: 0 0 3px;
 }
 
 .addr-meta {
-  color: #8f8fbe;
+  color: #64748b;
   font-size: 12px;
   margin: 0 0 2px;
 }
@@ -106,18 +106,18 @@ h2 {
 .btn-edit,
 .btn-delete {
   background: transparent;
-  border: 1px solid #3a3a5e;
+  border: 1px solid #d1deef;
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s;
-  color: #a0a0c0;
+  color: #4b5563;
 }
 
 .btn-edit:hover {
-  border-color: #6366f1;
-  color: #818cf8;
+  border-color: #2874f0;
+  color: #2874f0;
 }
 
 .btn-delete:hover {
@@ -126,8 +126,8 @@ h2 {
 }
 
 .address-form-panel {
-  background: #1a1a2e;
-  border: 1px solid #2a2a4e;
+  background: #ffffff;
+  border: 1px solid #d9e2ef;
   border-radius: 16px;
   padding: 28px;
   position: sticky;
@@ -153,7 +153,7 @@ h2 {
 }
 
 .form-group label {
-  color: #8080a0;
+  color: #4b5563;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -162,11 +162,11 @@ h2 {
 
 .form-group input,
 .form-group select {
-  background: #0d0d1a;
-  border: 1.5px solid #2a2a4e;
+  background: #ffffff;
+  border: 1.5px solid #d1deef;
   border-radius: 10px;
   padding: 11px 14px;
-  color: #f0f0ff;
+  color: #111827;
   font-size: 14px;
   outline: none;
   transition: border-color 0.2s;
@@ -174,7 +174,7 @@ h2 {
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #ff6b35;
+  border-color: #2874f0;
 }
 
 .error-msg {
@@ -202,7 +202,7 @@ h2 {
 
 .btn-save {
   flex: 1;
-  background: #ff6b35;
+  background: #2874f0;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -214,7 +214,7 @@ h2 {
 }
 
 .btn-save:hover:not(:disabled) {
-  background: #e55a26;
+  background: #1f5fc5;
 }
 
 .btn-save:disabled {
@@ -224,8 +224,8 @@ h2 {
 
 .btn-cancel {
   background: transparent;
-  border: 1.5px solid #3a3a5e;
-  color: #8080a0;
+  border: 1.5px solid #d1deef;
+  color: #4b5563;
   border-radius: 10px;
   padding: 13px 18px;
   font-size: 14px;
@@ -235,9 +235,30 @@ h2 {
 }
 
 .btn-cancel:hover {
-  border-color: #6060a0;
-  color: #c0c0e0;
+  border-color: #94a3b8;
+  color: #1f2937;
 }
+
+.map-block { margin-bottom: 14px; }
+.map-view {
+  height: 300px;
+  border-radius: 10px;
+  border: 1px solid #d1deef;
+}
+.map-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+.btn-location {
+  border: 1px solid #d1deef;
+  background: #ffffff;
+  color: #1f2937;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.location-search { flex: 1; }
 
 @media (max-width: 768px) {
   .layout {
@@ -246,6 +267,10 @@ h2 {
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .map-actions {
+    flex-direction: column;
   }
 
   .address-card {

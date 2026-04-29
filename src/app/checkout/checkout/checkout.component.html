@@ -31,16 +31,17 @@
       <div *ngIf = "useNewAddress() ">
         You can also select from your saved addresses below.
        <!--<div class="form-group">-->
-        <div id="checkout">
+        <div id="checkout" class="map-block">
           <label>Select Location on Map</label>
 
-          <div id="map" style="height: 300px; border-radius: 10px"></div>
+          <div id="map" class="map-view"></div>
 
-          <div style="margin-top: 10px; display: flex; gap: 10px">
-            <button type="button" (click)="useCurrentLocation()">
+          <div class="map-actions">
+            <button type="button" class="btn-location" (click)="useCurrentLocation()">
               📍 Use Current Location
             </button>
             <input
+              class="location-search"
               type="text"
               placeholder="Search location..."
               [(ngModel)]="searchQuery"

@@ -14,12 +14,13 @@
 
           <div id="map" style="height: 300px; border-radius: 10px"></div>
 
-          <div style="margin-top: 10px; display: flex; gap: 10px">
-            <button type="button" (click)="useCurrentLocation()">
+          <div class="map-actions">
+            <button type="button" class="btn-secondary" (click)="useCurrentLocation()">
               📍 Use Current Location
             </button>
             <input
               type="text"
+              class="map-search"
               placeholder="Search location..."
               [(ngModel)]="searchQuery"
               (keyup.enter)="searchLocation()"

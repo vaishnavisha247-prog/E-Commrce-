@@ -1,0 +1,63 @@
+<div class="page">
+  <div class="container">
+    <h2>❤️ My Wishlist</h2>
+
+    <!-- Empty -->
+    <div class="empty" *ngIf="wishlist().length === 0">
+      <div class="empty-icon">💔</div>
+      <p>No items in wishlist</p>
+      <a routerLink="/customer" class="btn-shop">Shop Now</a>
+    </div>
+
+    <!-- Products -->
+    <!--<div class="product-grid" *ngIf="wishlist().length > 0">
+      <div class="product-card" *ngFor="let p of wishlist()">
+
+        <button class="remove-btn" (click)="removeFromWishlist(p.prodId)">
+          ❌
+        </button>
+
+        <div class="product-img">
+          <img *ngIf="p.images?.length" [src]="p.images[0]" />
+          <div class="no-img" *ngIf="!p.images?.length">🖼️</div>
+        </div>
+
+        <div class="product-info">
+          <h3>{{ p.prodName }}</h3>
+          <p class="price">₹{{ p.price }}</p>
+
+        <a [routerLink]="['./product-detail/product-detail/product-detail.component' , p.prodId]" class="btn-view">
+            View Details
+          </a>
+        </div>
+
+      </div>
+    </div>-->
+
+
+    <div class="wishlist-list" *ngIf="wishlist().length > 0">
+
+  <div class="wishlist-item" *ngFor="let p of wishlist()">
+
+    <img [src]="p.images?.[0]" class="wish-img" />
+
+    <div class="wish-info">
+      <h3>{{ p.prodName }}</h3>
+      <p>₹{{ p.price }}</p>
+    </div>
+
+    <div class="wish-actions">
+      <a [routerLink]="['/customer/product', p.prodId]" class="btn-view">
+        View
+      </a>
+
+      <button (click)="removeFromWishlist(p.prodId)" class="remove-btn">
+        ❌
+      </button>
+    </div>
+
+  </div>
+
+</div>
+  </div>
+</div>

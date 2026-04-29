@@ -42,6 +42,11 @@ export const routes: Routes = [
           import('./cart/cart/cart.component').then((m) => m.CartComponent),
       },
       {
+        path: 'wishlist',
+        loadComponent: () =>
+          import('./wishlist/wishlist.component').then((m) => m.WishlistComponent), 
+      },
+      {
         path: 'checkout',
         canActivate: [roleGuard],
         data: { roles: ['CUSTOMER'] },
